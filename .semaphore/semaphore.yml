@@ -29,7 +29,6 @@ blocks:
           - bundle install --path vendor/bundle
           - cache store
           - bundle exec rails db:drop db:create db:migrate
-          - bundle exec rails assets:precompile
       jobs:
       - name: Tests
         commands:
