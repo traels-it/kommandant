@@ -20,15 +20,14 @@ blocks:
       prologue:
         commands:
           - checkout
-          - cd test/dummy
           - docker-compose up -d
-          - cd ../..
           - sem-version ruby `cat .ruby-version` # dynamic ruby version
           - cache restore
           - gem install bundler -v `grep -A1 BUNDLED Gemfile.lock | grep "\."` # dynamic bundler version
           - bundle install --path vendor/bundle
           - cache store
-          - bundle exec rails db:drop db:create db:migrate
+          - bundle exec rails db:prepare
+          - bundle exec rails kommandant:reindex
       jobs:
       - name: Tests
         commands:
