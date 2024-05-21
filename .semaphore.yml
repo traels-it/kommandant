@@ -1,0 +1,34 @@
+version: "v1.0"
+name: Kommandant
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+global_job_config: # stuff that is run for all blocks below
+  env_vars:
+    - name: RAILS_ENV
+      value: test
+auto_cancel:
+  running:
+    when: "true" # commit to same branch cancels current testrun
+fail_fast:
+  stop:
+    when: "true" # if anything fails, entire testrun stops
+blocks:
+  - name: Tests
+    task:
+      prologue:
+        commands:
+          - checkout
+          - docker-compose up -d
+          - sem-version ruby `cat .ruby-version` # dynamic ruby version
+          - cache restore
+          - gem install bundler -v `grep -A1 BUNDLED Gemfile.lock | grep "\."` # dynamic bundler version
+          - bundle install --path vendor/bundle
+          - cache store
+          - bundle exec rails db:drop db:create db:migrate
+          - bundle exec rails assets:precompile
+      jobs:
+      - name: Tests
+        commands:
+          - RAILS_ENV=test bundle exec rails test
