@@ -26,8 +26,9 @@ blocks:
           - gem install bundler -v `grep -A1 BUNDLED Gemfile.lock | grep "\."` # dynamic bundler version
           - bundle install --path vendor/bundle
           - cache store
-          - bundle exec rails db:prepare
+          - bundle exec rails db:drop db:create db:migrate
           - bundle exec rails kommandant:reindex
+
       jobs:
       - name: Tests
         commands:
