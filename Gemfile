@@ -9,7 +9,7 @@ gem "puma"
 gem "sqlite3"
 
 gem "sprockets-rails"
-gem "turbo-rails", "~> 1.4"
+gem "turbo-rails", "~> 2.0"
 group :development do
   gem "standard", "~> 1.32"
 end
