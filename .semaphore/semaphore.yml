@@ -28,9 +28,9 @@ blocks:
           - cache store
           - cd test/dummy
           - bundle exec rails db:drop db:create db:migrate
-          - bundle exec rails kommandant:reindex_commands
-          - cd ../..
           - bundle exec rails meilisearch:reindex
+          - cd ../..
+          - bundle exec rails a::kommandant:reindex_commands
 
       jobs:
       - name: Tests
