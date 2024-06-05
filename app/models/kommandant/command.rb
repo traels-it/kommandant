@@ -38,11 +38,12 @@ module Kommandant
       end
     end
 
-    def initialize(id:, icon:, path:, http_method:, resource_class: nil, redirect_path: nil, text_keys: [], admin_only: false, translations: {})
+    def initialize(id:, path:, http_method:, icon: nil, resource_class: nil, redirect_path: nil, text_keys: [], admin_only: false, translations: {})
       @id = id
-      @icon = icon
       @path = path
       @http_method = http_method
+      @icon = icon
+      raise ArgumentError, "icon is required" if icon.nil? && Kommandant.config.icons.enabled
       @resource_class = resource_class
       @redirect_path = redirect_path
       @text_keys = text_keys

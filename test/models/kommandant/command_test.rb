@@ -73,5 +73,35 @@ module Kommandant
 
       Kommandant::Command.new(**data)
     end
+
+    test "icon is required when icons are enabled" do
+      Kommandant.config.icons.enabled = true
+
+      assert_raises ArgumentError do
+        Kommandant::Command.new(
+          id: "end_imitation",
+          path: "/end",
+          http_method: "GET",
+          resource_class: "End",
+          text_keys: ["end"],
+          translations: {en: {name: "End imitation", placeholder: "Search for end imitation"}}
+        )
+      end
+    end
+
+    test "icon is not required when icons are disabled" do
+      Kommandant.config.icons.enabled = false
+
+      assert_nothing_raised do
+        Kommandant::Command.new(
+          id: "end_imitation",
+          path: "/end",
+          http_method: "GET",
+          resource_class: "End",
+          text_keys: ["end"],
+          translations: {en: {name: "End imitation", placeholder: "Search for end imitation"}}
+        )
+      end
+    end
   end
 end
