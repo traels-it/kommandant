@@ -264,6 +264,22 @@ Stimulus data-action attributes are used to trigger the command palette. There a
 </body>
 ```
 
+#### Icons
+Kommandant assumes the presence of a partial in `app/views/kommandant/shared/icons/_command.html.erb`. This partial has the responsibility for rendering the icons named in each command. An example implementation could be as follows.
+
+```erb
+<% if lookup_context.exists?("kommandant/shared/icons/#{icon}", [], true) %>
+  <%= render "kommandant/shared/icons/#{icon}" %>
+<% end %>
+```
+
+This renders any partial named after the icon (e.g. the partial "kommandant/shared/icons/_user.html.erb" if the command has defined user as its icon).
+You can also use this to use a ViewComponent for your icons:
+
+```erb
+<%= render UI::IconComponent.new(name: icon, width: :fixed, size: :large) %>
+```
+
 ## Tasks
 The gem comes with several tasks for reindexing and clearing the search engine. You will probably use `rails kommandant:reindex` the most. We recommend you run this on every deploy to make sure the search engine contains the data you expect.
 
