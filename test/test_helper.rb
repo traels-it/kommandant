@@ -28,6 +28,7 @@ class ActiveSupport::TestCase
     @@once ||= begin
       Kommandant::Command.reindex!
       MeiliSearch::Rails::Utilities.reindex_all_models
+      sleep 5
       true
     end
   end
