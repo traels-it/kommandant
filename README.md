@@ -18,17 +18,47 @@ MeiliSearch::Rails.configuration = {
 }
 ```
 
-Now add this line to your application's Gemfile:
+Now run
+```sh
+bundle add kommandant
+```
+
+
+and add the following line `app/assets/application.css`
+
+```css
+*= require kommandant
+```
+
+Pin kommandant in `config/importmap.rb` to get access to the Stimulus controllers. Kommandant currently only support importmap, but PRs are very welcome.
 
 ```ruby
-gem "kommandant"
+pin "kommandant", to: "kommandant.js"
 ```
 
-And then execute:
+Register the Stimulus controllers in `app/javascript/controllers/index.js`
+
+```js
+import { CommandPalette, KeyboardNavigation } from "kommandant"
+application.register("command-palette", CommandPalette)
+application.register("keyboard-navigation", KeyboardNavigation)
+```
+
+Mount the engine in your `config/routes.rb`
+
+```ruby
+Rails.application.routes.draw do
+  [...]
+
+  mount Kommandant::Engine => "/kommandant"
+end
+```
+
+And finally run:
 ```bash
-bundle
 bin/rails generate kommandant:install
 ```
+
 And you're good to go! However, you might want to configure the gem. As Kommandant has been extracted from one of our apps, we have tailored the default configuration to this app. You might want to turn some stuff off.
 
 ```ruby
@@ -212,6 +242,22 @@ Stimulus data-action attributes are used to trigger the command palette. There a
 </body>
 ```
 
+#### Icons
+Kommandant assumes the presence of a partial in `app/views/kommandant/shared/icons/_command.html.erb`. This partial has the responsibility for rendering the icons named in each command. An example implementation could be as follows.
+
+```erb
+<% if lookup_context.exists?("kommandant/shared/icons/#{icon.underscore}", [], true) %>
+  <%= render "kommandant/shared/icons/#{icon.underscore}" %>
+<% end %>
+```
+
+This renders any partial named after the icon (e.g. the partial "kommandant/shared/icons/_user.html.erb" if the command has defined user as its icon).
+You can also use this to use a ViewComponent for your icons:
+
+```erb
+<%= render UI::IconComponent.new(name: icon, width: :fixed, size: :large) %>
+```
+
 ## Tasks
 The gem comes with several tasks for reindexing and clearing the search engine. You will probably use `rails kommandant:reindex` the most. We recommend you run this on every deploy to make sure the search engine contains the data you expect.
 
@@ -227,10 +273,8 @@ rails kommandant:reindex_models                      # Reindexes all models set 
 
 ## Future improvements
 We will continue to improve this gem. Some of the things on the planning board are:
-- Install task that generates both a default config and commands file
 - Database-backed commands
 - Support for navigation commands
-- Default paths for resource commands
 - Build own macros for indexing models in meilisearch
 - Optional command icons
 - A default icon set and partial (probably [heroicons](https://heroicons.com/))
@@ -243,6 +287,13 @@ We will continue to improve this gem. Some of the things on the planning board a
 
 ## Contributing
 Contributions are welcome. We expect you to treat others well.
+
+To contribute you either need to install and run meilisearch and redis or use the included `docker-compose.yml`.
+
+```sh
+docker compose up -d
+```
+`-d` runs the container detached, so you can use your terminal for other things.
 
 ## License
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
