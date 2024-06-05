@@ -295,10 +295,8 @@ rails kommandant:reindex_models                      # Reindexes all models set 
 
 ## Future improvements
 We will continue to improve this gem. Some of the things on the planning board are:
-- Install task that generates both a default config and commands file
 - Database-backed commands
 - Support for navigation commands
-- Default paths for resource commands
 - Build own macros for indexing models in meilisearch
 - Optional command icons
 - A default icon set and partial (probably [heroicons](https://heroicons.com/))
