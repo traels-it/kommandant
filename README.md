@@ -18,17 +18,72 @@ MeiliSearch::Rails.configuration = {
 }
 ```
 
-Now add this line to your application's Gemfile:
+Now run
+```sh
+bundle add kommandant
+```
+
+Link the stylesheets in `app/assets/config/manifest.js`
+
+```js
+//= link_tree ../images
+//= link_directory ../stylesheets .css
+//= link_tree ../../javascript .js
+//= link_tree ../../../vendor/javascript .js
+//= link_tree ../builds
+//= link kommandant/application.css
+```
+
+and `app/assets/application.css`
+
+```css
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
+ * vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any other CSS
+ * files in this directory. Styles in this file should be added after the last require_* statement.
+ * It is generally better to create a new file per style scope.
+ *
+ *= require_tree .
+ *= require_self
+ *= require kommandant
+ */
+```
+
+Pin kommandant in `config/importmap.rb` to get access to the Stimulus controllers. Kommandant currently only support importmap, but PRs are very welcome.
 
 ```ruby
-gem "kommandant"
+pin "kommandant", to: "kommandant.js"
 ```
 
-And then execute:
+Register the Stimulus controllers in `app/javascript/controllers/index.js`
+
+```js
+import { CommandPalette, KeyboardNavigation } from "kommandant"
+application.register("command-palette", CommandPalette)
+application.register("keyboard-navigation", KeyboardNavigation)
+```
+
+Mount the engine in your `config/routes.rb`
+
+```ruby
+Rails.application.routes.draw do
+  [...]
+
+  mount Kommandant::Engine => "/kommandant"
+end
+```
+
+And finally run:
 ```bash
-bundle
 bin/rails generate kommandant:install
 ```
+
 And you're good to go! However, you might want to configure the gem. As Kommandant has been extracted from one of our apps, we have tailored the default configuration to this app. You might want to turn some stuff off.
 
 ```ruby
