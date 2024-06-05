@@ -246,8 +246,8 @@ Stimulus data-action attributes are used to trigger the command palette. There a
 Kommandant assumes the presence of a partial in `app/views/kommandant/shared/icons/_command.html.erb`. This partial has the responsibility for rendering the icons named in each command. An example implementation could be as follows.
 
 ```erb
-<% if lookup_context.exists?("kommandant/shared/icons/#{icon}", [], true) %>
-  <%= render "kommandant/shared/icons/#{icon}" %>
+<% if lookup_context.exists?("kommandant/shared/icons/#{icon.underscore}", [], true) %>
+  <%= render "kommandant/shared/icons/#{icon.underscore}" %>
 <% end %>
 ```
 
@@ -287,6 +287,13 @@ We will continue to improve this gem. Some of the things on the planning board a
 
 ## Contributing
 Contributions are welcome. We expect you to treat others well.
+
+To contribute you either need to install and run meilisearch and redis or use the included `docker-compose.yml`.
+
+```sh
+docker compose up -d
+```
+`-d` runs the container detached, so you can use your terminal for other things.
 
 ## License
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
