@@ -1,7 +1,6 @@
 class CreateKommandantCommands < ActiveRecord::Migration[7.1]
   def change
     create_table :kommandant_commands do |t|
-      t.string :name
       t.string :icon
       t.string :path
       t.string :http_method
