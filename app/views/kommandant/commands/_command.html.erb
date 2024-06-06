@@ -1,6 +1,14 @@
 <tr class="hover:kommandant-bg-gray-50">
   <th class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900"><%= command.name %></th>
-  <td class="kommandant-px-6 kommandant-py-4 kommandant-size-6"><%= render "kommandant/shared/icons/command", icon: command.icon %></td>
+  <td class="kommandant-px-6 kommandant-py-4 kommandant-size-6">
+    <div class="kommandant-size-6 kommandant-mx-auto">
+      <%= render "kommandant/shared/icons/command", icon: command.icon %>
+    </div>
+
+    <p class="kommandant-text-center">
+      <%= command.icon %>
+    </p>
+  </td>
   <td class="kommandant-px-6 kommandant-py-4"><%= command.path %></td>
   <td class="kommandant-px-6 kommandant-py-4"><%= command.http_method %></td>
   <td class="kommandant-px-6 kommandant-py-4"><%= command.resource_class %></td>
