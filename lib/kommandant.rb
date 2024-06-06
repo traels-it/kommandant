@@ -15,6 +15,9 @@ module Kommandant
   setting :recent_commands do
     setting :enabled, default: true
   end
+  setting :icons do
+    setting :enabled, default: true
+  end
   setting :pagination do
     setting :enabled, default: true
     setting :items_per_page, default: 10
