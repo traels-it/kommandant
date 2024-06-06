@@ -1,6 +1,7 @@
 module Kommandant
   class CommandsController < ApplicationController
     before_action :set_command, except: [:index, :new, :create]
+    before_action :set_resource_classes, only: [:new, :edit]
 
     def index
       @commands = Kommandant::Command.all
@@ -47,6 +48,11 @@ module Kommandant
 
     def set_command
       @command = Kommandant::Command.find(params[:id])
+    end
+
+    def set_resource_classes
+      Rails.application.eager_load!
+      @resource_classes = ::ApplicationRecord.descendants
     end
 
     def command_params
