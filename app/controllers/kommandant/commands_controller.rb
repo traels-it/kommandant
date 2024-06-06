@@ -56,7 +56,7 @@ module Kommandant
     end
 
     def command_params
-      params.require(:command).permit(:name, :icon, :path, :http_method, :resource_class, :redirect_path)
+      params.require(:command).permit(:name, :icon, :path, :http_method, :resource_class, :redirect_path, :admin_only)
     end
   end
 end

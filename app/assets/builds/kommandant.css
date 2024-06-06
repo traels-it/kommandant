@@ -822,6 +822,10 @@ select {
   height: 100%;
 }
 
+.kommandant-h-4 {
+  height: 1rem;
+}
+
 .kommandant-max-h-80 {
   max-height: 20rem;
 }
@@ -844,6 +848,10 @@ select {
 
 .kommandant-w-full {
   width: 100%;
+}
+
+.kommandant-w-4 {
+  width: 1rem;
 }
 
 .kommandant-max-w-2xl {
@@ -1312,6 +1320,11 @@ select {
   color: rgb(255 255 255 / var(--tw-text-opacity));
 }
 
+.kommandant-text-slate-600 {
+  --tw-text-opacity: 1;
+  color: rgb(71 85 105 / var(--tw-text-opacity));
+}
+
 .kommandant-underline {
   text-decoration-line: underline;
 }
@@ -1417,6 +1430,11 @@ select {
   color: rgb(31 41 55 / var(--tw-text-opacity));
 }
 
+.focus\:kommandant-border-slate-300:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(203 213 225 / var(--tw-border-opacity));
+}
+
 .focus\:kommandant-outline-none:focus {
   outline: 2px solid transparent;
   outline-offset: 2px;
@@ -1434,17 +1452,46 @@ select {
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
+.focus\:kommandant-ring:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
 .focus\:kommandant-ring-gray-500:focus {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(107 114 128 / var(--tw-ring-opacity));
+}
+
+.focus\:kommandant-ring-slate-200:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(226 232 240 / var(--tw-ring-opacity));
+}
+
+.focus\:kommandant-ring-opacity-50:focus {
+  --tw-ring-opacity: 0.5;
 }
 
 .focus\:kommandant-ring-offset-2:focus {
   --tw-ring-offset-width: 2px;
 }
 
+.focus\:kommandant-ring-offset-0:focus {
+  --tw-ring-offset-width: 0px;
+}
+
 .disabled\:kommandant-cursor-not-allowed:disabled {
   cursor: not-allowed;
+}
+
+.disabled\:kommandant-text-gray-400:disabled {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity));
+}
+
+.disabled\:kommandant-text-slate-400:disabled {
+  --tw-text-opacity: 1;
+  color: rgb(148 163 184 / var(--tw-text-opacity));
 }
 
 .disabled\:kommandant-opacity-50:disabled {
