@@ -20,7 +20,7 @@ module Kommandant
       #     indexed_attribute_for(resource, text_key)
       #   end.join(", ")
       # end
-      indexed_attribute_for(resource, "name")
+      indexed_attribute_for(resource, command.search_result_text_method)
     end
 
     def path

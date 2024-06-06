@@ -7,7 +7,7 @@ class CreateKommandantCommands < ActiveRecord::Migration[7.1]
       t.string :http_method
       t.string :resource_class
       t.string :redirect_path
-      t.string :text_keys, array: true, default: []
+      t.string :search_result_text_method
       t.boolean :admin_only, default: false
       if t.respond_to?(:jsonb)
         t.jsonb :translations

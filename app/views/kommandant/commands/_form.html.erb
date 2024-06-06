@@ -30,6 +30,11 @@
   </div>
 
   <div>
+    <%= form.label :search_result_text_method, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.text_field :search_result_text_method, class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+  </div>
+
+  <div>
     <%= form.label :admin_only, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
     <%= form.check_box :admin_only, class: "kommandant-mt-1 kommandant-h-4 kommandant-w-4 kommandant-rounded kommandant-slate-300 kommandant-text-slate-600 kommandant-shadow-sm focus:kommandant-border-slate-300 focus:kommandant-ring focus:kommandant-ring-slate-200 focus:kommandant-ring-opacity-50 focus:kommandant-ring-offset-0 disabled:kommandant-cursor-not-allowed disabled:kommandant-text-slate-400" %>
   </div>
