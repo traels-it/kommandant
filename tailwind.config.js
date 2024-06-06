@@ -5,6 +5,7 @@ module.exports = {
     './app/helpers/kommandant/**/*.rb',
     './app/javascript/kommandant/**/*.js',
     './app/views/kommandant/**/*.{erb,haml,html,slim}',
+    './app/views/layouts/**/*.{erb,haml,html,slim}',
   ],
   theme: {
     extend: {}
@@ -13,8 +14,5 @@ module.exports = {
     require('@tailwindcss/forms'),
     require('@tailwindcss/aspect-ratio'),
     require('@tailwindcss/typography'),
-  ],
-  corePlugins: {
-    preflight: false,
-  }
+  ]
 }

@@ -1,6 +1,24 @@
 module Kommandant
   class CommandsController < ApplicationController
-    before_action :set_command
+    before_action :set_command, except: [:index, :new, :create]
+
+    def index
+      @commands = Kommandant::Command.all
+    end
+
+    def new
+      @command = Kommandant::Command.new
+    end
+
+    def create
+      @command = Kommandant::Command.new(command_params)
+
+      if @command.save
+        redirect_to commands_path, notice: "Command was successfully created."
+      else
+        render :new
+      end
+    end
 
     def show
       if Kommandant.config.recent_commands.enabled
@@ -8,10 +26,31 @@ module Kommandant
       end
     end
 
+    def edit
+    end
+
+    def update
+      if @command.update(command_params)
+        redirect_to commands_path, notice: "Command was successfully updated."
+      else
+        render :edit
+      end
+    end
+
+    def destroy
+      @command.destroy
+
+      redirect_to commands_path, notice: "Command was successfully destroyed."
+    end
+
     private
 
     def set_command
       @command = Kommandant::Command.find(params[:id])
+    end
+
+    def command_params
+      params.require(:command).permit(:name, :icon, :path, :http_method, :resource_class, :redirect_path)
     end
   end
 end

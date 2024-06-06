@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  icon: MyString
+  path: MyString
+  http_method: MyString
+  resource_class: MyString
+  redirect_path: MyString
+  text_keys: MyString
+  admin_only: false
+  translations: 
+
+two:
+  icon: MyString
+  path: MyString
+  http_method: MyString
+  resource_class: MyString
+  redirect_path: MyString
+  text_keys: MyString
+  admin_only: false
+  translations: 

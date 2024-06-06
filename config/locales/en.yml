@@ -14,6 +14,7 @@ en:
           icon_missing: Command icon missing with name '%{icon_name}'
     navigation:
       jump_to: Jump to
+      back_to_app: ← Back to App
     pagination:
       prev: Previous
       next: Next

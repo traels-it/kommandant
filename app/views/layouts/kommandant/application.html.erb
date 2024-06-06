@@ -1,15 +1,27 @@
 <!DOCTYPE html>
 <html>
-<head>
-  <title>Kommandant</title>
-  <%= csrf_meta_tags %>
-  <%= csp_meta_tag %>
+  <head>
+    <title>Kommandant</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
 
-  <%= stylesheet_link_tag    "kommandant/application", media: "all" %>
-</head>
-<body>
+    <%= stylesheet_link_tag "kommandant", "inter-font", "data-turbo-track": "reload" %>
+  </head>
+  <body class="kommandant-h-full">
+    <header class="kommandant-h-16 kommandant-border-b kommandant-border-slate-500">
+      <nav class="kommandant-flex kommandant-items-center kommandant-justify-between kommandant-px-12 kommandant-py-4">
+        <%= image_tag "kommandant/logo.svg" %>
 
-<%= yield %>
+        <% if main_app.respond_to?(:root_url) %>
+          <%= link_to main_app.root_url, class: "", data: { turbo: false } do %>
+            <%= t("kommandant.navigation.back_to_app") %>
+          <% end %>
+        <% end %>
+      </nav>
+    </header>
 
-</body>
+    <main class="kommandant-px-12 kommandant-py-8">
+      <%= yield %>
+    </main>
+  </body>
 </html>

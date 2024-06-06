@@ -295,5 +295,11 @@ docker compose up -d
 ```
 `-d` runs the container detached, so you can use your terminal for other things.
 
+Kommandant uses TailwindCSS. When developing you can run the following command to watch views for new classes to be added:
+```sh
+tailwindcss -i app/assets/stylesheets/kommandant/application.tailwind.css -o app/assets/builds/kommandant.css -w
+```
+Any class needs to be prefixed with `kommandant` (e.g. `kommandant-bg-black`) to prevent collisions with changes in the parent app's Tailwind configuration.
+
 ## License
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).

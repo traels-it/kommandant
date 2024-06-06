@@ -1,0 +1,12 @@
+<tr class="hover:kommandant-bg-gray-50">
+  <th class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900"><%= command.name %></th>
+  <td class="kommandant-px-6 kommandant-py-4 kommandant-size-6"><%= render "kommandant/shared/icons/command", icon: command.icon %></td>
+  <td class="kommandant-px-6 kommandant-py-4"><%= command.path %></td>
+  <td class="kommandant-px-6 kommandant-py-4"><%= command.http_method %></td>
+  <td class="kommandant-px-6 kommandant-py-4"><%= command.resource_class %></td>
+  <td class="kommandant-px-6 kommandant-py-4"><%= command.redirect_path %></td>
+  <td class="kommandant-flex kommandant-justify-end kommandant-gap-4 kommandant-px-6 kommandant-py-4 kommandant-font-medium">
+    <%= button_to "Delete", command_path(command), method: :delete, class: "kommandant-underline kommandant-font-medium" %>
+    <%= link_to "Edit", edit_command_path(command), class: "kommandant-underline kommandant-font-medium" %>
+  </td>
+</tr>
