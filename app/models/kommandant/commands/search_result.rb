@@ -3,24 +3,24 @@ module Kommandant
     def initialize(command:, resource:)
       @command = command
       @resource = resource
-      @translator = command.translator
     end
 
     attr_reader :resource
     delegate :icon, to: :command
 
     def name
-      if translator.exists?(I18n.locale, "result_text")
-        translation_attributes = {}
-        command.text_keys.each do |key|
-          translation_attributes[key.to_sym] = indexed_attribute_for(resource, key)
-        end
-        translator.translate(I18n.locale, "result_text", **translation_attributes)
-      else
-        command.text_keys.map do |text_key|
-          indexed_attribute_for(resource, text_key)
-        end.join(", ")
-      end
+      # if translator.exists?(I18n.locale, "result_text")
+      #   translation_attributes = {}
+      #   command.text_keys.each do |key|
+      #     translation_attributes[key.to_sym] = indexed_attribute_for(resource, key)
+      #   end
+      #   translator.translate(I18n.locale, "result_text", **translation_attributes)
+      # else
+      #   command.text_keys.map do |text_key|
+      #     indexed_attribute_for(resource, text_key)
+      #   end.join(", ")
+      # end
+      indexed_attribute_for(resource, "name")
     end
 
     def path
