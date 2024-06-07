@@ -1,4 +1,5 @@
-# Kommandant
+![Kommandant logo](app/assets/images/kommandant/logo.svg "Kommandant logo")
+
 Do you need a command palette? Would you like to do as little work as possible to get one? Then you've come to the right place!
 
 Kommandant is a command palette engine for Rails. It is built with Hotwire for the slick interaction and Meilisearch as the super-fast search engine.
@@ -197,9 +198,9 @@ Again all the fields below are required to make the command function as excpecte
 
 `resource_class` must be the model you want to search for.
 
-`text_keys` are the indexed values that you want displayed for each hit, when you search the resouce. In the command above it will show the customers name. Several keys can be added and the result will be joined with commas.
+`search_result_text_method` calls a method on an instance of the resource class (e.g. Customer#name) that returns the text you want displayed in a search result.
 
-`translations` can have an extra keys called placeholders. This does what it says on the tin. It is highly recommended to tell the users what they can search for here.
+`translations` can have an extra key called placeholders. This does what it says on the tin. It is highly recommended to tell the users what they can search for here.
 
 There are a couple additional fields a command can have.
 ```json
@@ -285,10 +286,8 @@ We will continue to improve this gem. Some of the things on the planning board a
 - Optional translations. We use translations in all our projects. If you hate having to supply translations, PRs are welcome.
 
 
-## Contributing
-Contributions are welcome. We expect you to treat others well.
-
-To contribute you either need to install and run meilisearch and redis or use the included `docker-compose.yml`.
+## Development
+You either need to install and run meilisearch and redis or use the included `docker-compose.yml`.
 
 ```sh
 docker compose up -d
@@ -300,6 +299,9 @@ Kommandant uses TailwindCSS. When developing you can run the following command t
 tailwindcss -i app/assets/stylesheets/kommandant/application.tailwind.css -o app/assets/builds/kommandant.css -w
 ```
 Any class needs to be prefixed with `kommandant` (e.g. `kommandant-bg-black`) to prevent collisions with changes in the parent app's Tailwind configuration.
+
+## Contributing
+Contributions are welcome. We expect you to treat others well.
 
 ## License
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
