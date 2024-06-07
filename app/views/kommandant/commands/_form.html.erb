@@ -4,15 +4,15 @@
     <div id="<%= locale %>" class="kommandant-flex kommandant-space-x-4">
       <div>
         <%= form.label t("kommandant.translations.name"), for: "command[translations][#{locale}][name]", class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
-        <%= form.text_field :name, name: "command[translations][#{locale}][name]", class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+        <%= form.text_field :name, name: "command[translations][#{locale}][name]", value: command.translations&.dig(locale.to_s, "name"), class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
       </div>
       <div>
         <%= form.label t("kommandant.translations.placeholder"), for: "[translations][#{locale}][placeholder]", class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
-        <%= form.text_field :placeholder, name: "command[translations][#{locale}][placeholder]", class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+        <%= form.text_field :placeholder, name: "command[translations][#{locale}][placeholder]", value: command.translations&.dig(locale.to_s, "placeholder"), class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
       </div>
       <div>
         <%= form.label t("kommandant.translations.result_text"), for: "[translations][#{locale}][result_text]", class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
-        <%= form.text_field :result_text, name: "command[translations][#{locale}][result_text]", class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+        <%= form.text_field :result_text, name: "command[translations][#{locale}][result_text]", value: command.translations&.dig(locale.to_s, "result_text"), class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
       </div>
     </div>
   <% end %>
