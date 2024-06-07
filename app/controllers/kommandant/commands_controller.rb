@@ -11,7 +11,7 @@ class Kommandant::CommandsController < ApplicationController
   end
 
   def create
-    @command = Kommandant::Command.new(command_params.merge(translations: command_params[:translations].each_pair { |key, value| value.compact_blank! }))
+    @command = Kommandant::Command.new(command_params_with_translations)
 
     if @command.save
       redirect_to commands_path, notice: "Command was successfully created."
@@ -30,7 +30,7 @@ class Kommandant::CommandsController < ApplicationController
   end
 
   def update
-    if @command.update(command_params.merge(translations: command_params[:translations].each_pair { |key, value| value.compact_blank! }))
+    if @command.update(command_params_with_translations)
       redirect_to commands_path, notice: "Command was successfully updated."
     else
       render :edit
@@ -52,6 +52,12 @@ class Kommandant::CommandsController < ApplicationController
   def set_resource_classes
     Rails.application.eager_load!
     @resource_classes = ::ApplicationRecord.descendants
+  end
+
+  def command_params_with_translations
+    return command_params if command_params[:translations].nil?
+
+    command_params.merge(translations: command_params[:translations].each_pair { |key, value| value.compact_blank! })
   end
 
   def command_params
