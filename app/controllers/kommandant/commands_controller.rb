@@ -12,7 +12,7 @@ module Kommandant
     end
 
     def create
-      @command = Kommandant::Command.new(command_params)
+      @command = Kommandant::Command.new(command_params.merge(translations: command_params[:translations].each_pair { |key, value| value.compact_blank! }))
 
       if @command.save
         redirect_to commands_path, notice: "Command was successfully created."
@@ -31,7 +31,7 @@ module Kommandant
     end
 
     def update
-      if @command.update(command_params)
+      if @command.update(command_params.merge(translations: command_params[:translations].each_pair { |key, value| value.compact_blank! }))
         redirect_to commands_path, notice: "Command was successfully updated."
       else
         render :edit
