@@ -9,6 +9,7 @@ class SearchesControllerTest < ActionDispatch::IntegrationTest
     it "renders search results, when there are any" do
       find_user = kommandant_commands(:find_user)
       find_post = kommandant_commands(:find_post)
+
       get kommandant.searches_path, params: {query: "find"}
 
       assert_select "ul li", count: 2 do

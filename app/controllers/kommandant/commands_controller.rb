@@ -2,6 +2,8 @@ class Kommandant::CommandsController < ApplicationController
   before_action :set_command, except: [:index, :new, :create]
   before_action :set_resource_classes, only: [:new, :edit]
 
+  layout "kommandant/application"
+
   def index
     @commands = Kommandant::Command.all
   end
@@ -24,6 +26,8 @@ class Kommandant::CommandsController < ApplicationController
     if Kommandant.config.recent_commands.enabled
       current_user.recent_commands.prepend(@command.id)
     end
+
+    render :show, layout: false
   end
 
   def edit
