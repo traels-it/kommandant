@@ -12,7 +12,7 @@ module Kommandant
     end
 
     def create
-      @command = Kommandant::Command.new(command_params.merge(translations: JSON.parse(command_params[:translations])))
+      @command = Kommandant::Command.new(command_params)
 
       if @command.save
         redirect_to commands_path, notice: "Command was successfully created."
@@ -31,7 +31,7 @@ module Kommandant
     end
 
     def update
-      if @command.update(command_params.merge(translations: JSON.parse(command_params[:translations])))
+      if @command.update(command_params)
         redirect_to commands_path, notice: "Command was successfully updated."
       else
         render :edit
@@ -56,8 +56,12 @@ module Kommandant
     end
 
     def command_params
-      params.require(:command).permit(:name, :icon, :path, :http_method, :resource_class, :redirect_path,
-      :search_result_text_method, :translations, :admin_only)
+      params.require(:command).permit(:icon, :path, :http_method, :resource_class, :redirect_path,
+        :search_result_text_method, :admin_only, translations: permitted_translation_params)
+    end
+
+    def permitted_translation_params
+      I18n.available_locales.map { |locale| {locale => [:name, :placeholder, :result_text]} }
     end
   end
 end
