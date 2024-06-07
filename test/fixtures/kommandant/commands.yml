@@ -1,21 +1,41 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  icon: MyString
-  path: MyString
-  http_method: MyString
-  resource_class: MyString
-  redirect_path: MyString
-  text_keys: MyString
-  admin_only: false
-  translations: 
+imitate_user:
+  icon: user_ninja
+  http_method: get
+  resource_class: User
+  redirect_path: /become/:id
+  search_result_text_method: name
+  admin_only: true
+  translations:
+    da:
+      name: Imiter bruger
+      placeholder: Søg på partners eller brugers navn
 
-two:
-  icon: MyString
-  path: MyString
-  http_method: MyString
-  resource_class: MyString
-  redirect_path: MyString
-  text_keys: MyString
-  admin_only: false
-  translations: 
+end_imitation:
+  icon: ban
+  path: /logout
+  http_method: post
+  admin_only: true
+  translations:
+    en:
+      name: End imitation
+
+find_user:
+  icon: user
+  http_method: get
+  resource_class: User
+  search_result_text_method: name
+  translations:
+    en:
+      name: Find user
+      placeholder: Search for user name
+
+find_post:
+  icon: file
+  http_method: get
+  resource_class: Post
+  search_result_text_method: name
+  translations:
+    en:
+      name: Find post

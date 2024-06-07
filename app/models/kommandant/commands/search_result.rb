@@ -10,7 +10,7 @@ module Kommandant
 
     def name
       if command.translator.exists?(I18n.locale, "result_text")
-        translator.translate(I18n.locale, "result_text")
+        command.translator.translate(I18n.locale, "result_text")
       else
         indexed_attribute_for(resource, command.search_result_text_method)
       end
@@ -28,7 +28,7 @@ module Kommandant
 
     private
 
-    attr_reader :command, :translator
+    attr_reader :command
 
     def indexed_attribute_for(resource, text_key)
       resource.meilisearch_settings.get_attributes(resource)[text_key]

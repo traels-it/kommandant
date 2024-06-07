@@ -7,11 +7,13 @@ class SearchesControllerTest < ActionDispatch::IntegrationTest
     end
 
     it "renders search results, when there are any" do
+      find_user = kommandant_commands(:find_user)
+      find_post = kommandant_commands(:find_post)
       get kommandant.searches_path, params: {query: "find"}
 
       assert_select "ul li", count: 2 do
-        assert_select "a[href='#{kommandant.command_path(:find_user)}']"
-        assert_select "a[href='#{kommandant.command_path(:find_post)}']"
+        assert_select "a[href='#{kommandant.command_path(find_user)}']"
+        assert_select "a[href='#{kommandant.command_path(find_post)}']"
       end
     end
 
