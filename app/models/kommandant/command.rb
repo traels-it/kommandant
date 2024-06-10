@@ -1,7 +1,7 @@
 module Kommandant
   class Command < ApplicationRecord
     include MeiliSearch::Rails
-  
+
     meilisearch do
       attribute :translations
     end

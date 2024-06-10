@@ -1,5 +1,5 @@
 Kommandant.configure do |config|
-  # Commands are a central part of Kommandant. They are loaded from a json file at "config/kommandant/commands.json" by default. We will go into more detail about commands further down the page.
+  # Commands are loaded from a JSON file. "config/kommandant/commands.json" is the default path. If you want to use a different path, you can set it here.
   # config.commands_path = "your/custom/path"
 
   # When meilisearch returns a result, it might include items, that the current user is not allowed to see. You can filter these results with a lamda. This setting has no default, but below is an example that works with cancancan.
@@ -25,4 +25,7 @@ Kommandant.configure do |config|
   # config.pagination.pagination_lambda = ->(results, items, controller) { controller.send(:pagy_array, results, items: items) }
   # config.pagination.info_label_lambda = ->(pagination, controller) { controller.send(:pagy_info, pagination).html_safe }
   # config.pagination.module = "Pagy::Frontend"
+
+  # If you don't want to use icons, you can disable them here. It defaults to being enabled.
+  # config.icons.enabled = false
 end
