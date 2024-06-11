@@ -17,7 +17,7 @@
     data-transition-leave="kommandant-ease-in kommandant-duration-200"
     data-transition-leave-start="kommandant-opacity-100 kommandant-scale-100"
     data-transition-leave-end="kommandant-opacity-0 kommandant-scale-95">
-    
+
     <div class="kommandant-mx-auto kommandant-max-w-2xl kommandant-transform kommandant-divide-y kommandant-divide-gray-100 kommandant-overflow-hidden kommandant-rounded-xl kommandant-bg-white kommandant-shadow-2xl kommandant-ring-1 kommandant-ring-black kommandant-ring-opacity-5 kommandant-transition-all">
       <%= turbo_frame_tag :command_palette do %>
         <div data-command-palette-target="content">
@@ -44,10 +44,9 @@
             <%= render "kommandant/shared/command_palette/default_state", recent_commands: local_assigns[:recent_commands] %>
           <% end %>
         </div>
-        
+
         <%= render "kommandant/shared/command_palette/loading_message" %>
       <% end %>
     </div>
   </div>
 </div>
-

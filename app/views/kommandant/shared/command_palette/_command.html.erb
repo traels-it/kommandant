@@ -1,7 +1,7 @@
 <% target = command.path? && command.http_method == "get" ? {target: "_top"} : {} %>
 
 <li>
-  <%= link_to command.path? ? command.path : command,
+  <%= link_to command.path? ? command.path : kommandant.command_path(command),
     **{data: {
       active: false,
       keyboard_navigation_target: "focusable",
