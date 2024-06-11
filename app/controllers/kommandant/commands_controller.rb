@@ -55,7 +55,7 @@ class Kommandant::CommandsController < ApplicationController
 
   def set_resource_classes
     Rails.application.eager_load!
-    @resource_classes = ::ApplicationRecord.descendants
+    @resource_classes = ::ApplicationRecord.descendants.sort_by(&:name)
   end
 
   def command_params_with_translations
