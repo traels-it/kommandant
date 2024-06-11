@@ -3,23 +3,16 @@ module Kommandant
     def initialize(command:, resource:)
       @command = command
       @resource = resource
-      @translator = command.translator
     end
 
     attr_reader :resource
     delegate :icon, to: :command
 
     def name
-      if translator.exists?(I18n.locale, "result_text")
-        translation_attributes = {}
-        command.text_keys.each do |key|
-          translation_attributes[key.to_sym] = indexed_attribute_for(resource, key)
-        end
-        translator.translate(I18n.locale, "result_text", **translation_attributes)
+      if command.translator.exists?(I18n.locale, "result_text")
+        command.translator.translate(I18n.locale, "result_text")
       else
-        command.text_keys.map do |text_key|
-          indexed_attribute_for(resource, text_key)
-        end.join(", ")
+        indexed_attribute_for(resource, command.search_result_text_method)
       end
     end
 
@@ -35,7 +28,7 @@ module Kommandant
 
     private
 
-    attr_reader :command, :translator
+    attr_reader :command
 
     def indexed_attribute_for(resource, text_key)
       resource.meilisearch_settings.get_attributes(resource)[text_key]

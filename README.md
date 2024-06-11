@@ -1,4 +1,5 @@
-# Kommandant
+![Kommandant logo](app/assets/images/kommandant/logo.svg "Kommandant logo")
+
 Do you need a command palette? Would you like to do as little work as possible to get one? Then you've come to the right place!
 
 Kommandant is a command palette engine for Rails. It is built with Hotwire for the slick interaction and Meilisearch as the super-fast search engine.
@@ -21,6 +22,8 @@ MeiliSearch::Rails.configuration = {
 Now run
 ```sh
 bundle add kommandant
+bin/rails kommandant:install:migrations
+bin/rails db:migrate
 ```
 
 
@@ -59,7 +62,7 @@ And finally run:
 bin/rails generate kommandant:install
 ```
 
-And you're good to go! However, you might want to configure the gem. As Kommandant has been extracted from one of our apps, we have tailored the default configuration to this app. You might want to turn some stuff off.
+You might want to configure the gem. As Kommandant has been extracted from one of our apps, we have tailored the default configuration to this app. You might want to turn some stuff off.
 
 ```ruby
 # config/initializers/kommandant.rb
@@ -95,53 +98,43 @@ Kommandant.configure do |config|
   # config.pagination.module = "Pagy::Frontend"
   end
 end
+```
+
+#### Setting up the views
+Kommandant supplies two Stimulus controllers, `command-palette` and `keyboard-navigation`, containing all the JavaScript necessary to show, hide and navigate the command palette. This requires a `data-controller` attribute that catches all the events nested under its element. We recommend setting this on the body tag of your layout, so that all events are caught.
+
+Stimulus data-action attributes are used to trigger the command palette. There are no default keybindings for this. Instead we utilize the [keyboard event filters](https://stimulus.hotwired.dev/reference/actions#keyboardevent-filter) in Stimulus to trigger the toggle action. You can use this to set any keyboard shortcut you want - as well as trigger it by clicking a button or any other event, you want to display the palette.
 
 ```
+<body
+  data-controller="command-palette keyboard-navigation"
+  data-action="keydown.meta+k->command-palette#toggle keydown.ctrl+k->command-palette#toggle keydown.esc->command-palette#hide keydown.down->keyboard-navigation#down keydown.up->keyboard-navigation#up keydown.enter->keyboard-navigation#select">
+  ...
+</body>
+```
+
 
 ## Usage
 ### Commands
 ![An open command palette with a list of commands](docs/commands.png)
-Commands are the building blocks of the command palette. Any action in the command palette is backed by a command.
-Like everything else in the command palette, commands are stored in meilisearch. Unlike everything else commands are **not** backed by a database record.
-They are instead defined in a JSON file in your app (Kommandant expects this file to be located at `config/kommandant/commands.json`, but this can be configured. See above).
-This file can be indexed in meilisearch by running the following command:
-```ruby
-Kommandant::Command.reindex!
-```
+Commands are the building blocks of the command palette. Any action in the command palette is backed by a command, implemented in the `Kommandant::Command` class, which inherits from `ApplicationRecord`.
 
-This must be run every time, the file is edited.
+![Screenshot of the web UI](docs/web_ui.png)
+
+There is only the one model, but the commands act in two distinct manners referred to as the basic and the resource command. In the future these might be extended further and split into two (or more) different models.
 
 #### The basic command
 ![A log out command](docs/basic_command.png)
 
-  A basic command is meant to hit a controller without a specific resource. It will mostly be used for simple actions like logging out, toggling some setting or navigation. It requires all the fields below to work as expected.
-```json
-// The commands should be wrapped in an array, but it is omitted here
-{
-  "id": "logout",
-  "icon": "ban",
-  "path": "/logout",
-  "http_method": "post",
-  "translations": {
-    "en": {
-      "name": "Log out"
-    },
-    "da": {
-      "name": "Log ud"
-    }
-  }
-}
-```
+A basic command is meant to hit a controller without a specific resource. It will mostly be used for simple actions like logging out, toggling some setting or navigation. It requires all the fields below to work as expected.
 
-`id` must be unique. It is used as the id in meilisearch and in the controller routes. We usually make it a descriptive string.
+`translations` use `I18n` under the hood. Kommandant uses `I18n.available_locales` to generate these form inputs. Only name needs to be filled out here.
 
-`icon` is the name of an icon you want displayed with the command in the command palette. You must supply your own partial at `kommandant/shared/icons/command` to render the icon. This partial is given the icon name in a local called `icon`.
+`icon` is the name of an icon you want displayed with the command in the command palette. You must supply your own partial at `kommandant/shared/icons/#{name of your icon}.html.erb` to render the icon. This partial is given the icon name in a local variable called `icon`. See more details under [the Icons section](#icons)
 
 `path` is the path, that the command palette goes to when selected. In the example above, selecting the command will fire a request to the app's logout route. The existing logic takes over and logs the user out in exactly the same way as clicking through the UI.
 
 `http_method` should match http method expected of the controller action, you want to hit.
-
-`translations` use I18n under the hood. You can supply translations for whatever languages you need here.
 
 
 #### The resource command
@@ -172,75 +165,25 @@ Any time a new model gets a meilisearch configuration or an attribute is modifie
 MeiliSearch::Rails::Utilities.reindex_all_models
 ```
 
+![Resource command form](docs/resource_command_form.png)
 Again all the fields below are required to make the command function as excpected. However this type of command has an extra step. Once the user has selected a resource command, they will be presented with a new search bar, that allows them to search all this resource.
-```json
-  {
-    "id": "find_customer",
-    "icon": "users",
-    "path": "/kommandant/commands/find_customer",
-    "http_method": "get",
-    "resource_class": "Customer",
-    "text_keys": [
-      "name" 
-    ],
-    "translations": {
-      "en": {
-        "name": "Find customer",
-        "placeholder": "Search for customer name or id"
-      }
-    }
-  }
-```
-`id`, `icon` and  `http_method` work exactly as for the basic command.
 
-`path` needs to be `/kommandant/commands/[insert command id here]`. This will be set by the gem in a future version.
+`icon` and  `http_method` work exactly as for the basic command.
 
-`resource_class` must be the model you want to search for.
+`path` is inferred by Kommandant when left blank. This is the path the user is redirected to, when the command is selected. Only change this if you want to handle rendering the command palette's response yourself or you want to add another step to your command, that Kommandant does not support.
 
-`text_keys` are the indexed values that you want displayed for each hit, when you search the resouce. In the command above it will show the customers name. Several keys can be added and the result will be joined with commas.
+`resource_class` is the model whose attributes you want to search Meilisearch for. The select is populated with all descendants of ApplicationRecord.
 
-`translations` can have an extra keys called placeholders. This does what it says on the tin. It is highly recommended to tell the users what they can search for here.
+`search_result_text_method` calls a method on an instance of the resource class (e.g. Customer#name) that returns the text you want displayed in a search result.
 
-There are a couple additional fields a command can have.
-```json
-  {
-    "id": "impersonate_user",
-    "icon": "user_ninja",
-    "path": "/kommandant/commands/impersonate_user",
-    "http_method": "get",
-    "resource_class": "User",
-    "redirect_path": "/become/:id",
-    "text_keys": [
-      "name"
-    ],
-    "admin_only": true,
-    "translations": {
-      "en": {
-        "name": "Impersonate user",
-        "placeholder": "Search on user's name"
-      }
-    }
-  },
-```
+`translations` can have an extra key called placeholders. This does what it says on the tin. It is highly recommended to tell the users what they can search for here.
+
 `redirect_path` is used when the path cannot be inferred from the model's class name. The path is inferred like this:
 ```ruby
 "/#{command.resource_class.downcase.pluralize}/#{resource.id}"
 ```
 
 `admin_only` is used to filter out commands that only the admin is allowed to use. The `admin_only_filter_lambda` in the configuration is used here.
-
-#### Setting up the views
-Kommandant supplies two Stimulus controllers, `command-palette` and `keyboard-navigation`, containing all the JavaScript necessary to show, hide and navigate the command palette. This requires a `data-controller` attribute that catches all the events nested under its element. We recommend setting this on the body tag of your layout, so that all events are caught.
-
-Stimulus data-action attributes are used to trigger the command palette. There are no default keybindings for this. Instead we utilize the [keyboard event filters](https://stimulus.hotwired.dev/reference/actions#keyboardevent-filter) in Stimulus to trigger the toggle action. You can use this to set any keyboard shortcut you want - as well as trigger it by clicking a button or any other event, you want to display the palette.
-
-```
-<body
-  data-controller="command-palette keyboard-navigation"
-  data-action="keydown.meta+k->command-palette#toggle keydown.ctrl+k->command-palette#toggle keydown.esc->command-palette#hide keydown.down->keyboard-navigation#down keydown.up->keyboard-navigation#up keydown.enter->keyboard-navigation#select">
-  ...
-</body>
-```
 
 #### Icons
 Kommandant assumes the presence of a partial in `app/views/kommandant/shared/icons/_command.html.erb`. This partial has the responsibility for rendering the icons named in each command. An example implementation could be as follows.
@@ -251,7 +194,7 @@ Kommandant assumes the presence of a partial in `app/views/kommandant/shared/ico
 <% end %>
 ```
 
-This renders any partial named after the icon (e.g. the partial "kommandant/shared/icons/_user.html.erb" if the command has defined user as its icon).
+This renders any partial named after the icon (e.g. the partial `kommandant/shared/icons/_user.html.erb` if the command has defined user as its icon).
 You can also use this to use a ViewComponent for your icons:
 
 ```erb
@@ -273,11 +216,8 @@ rails kommandant:reindex_models                      # Reindexes all models set 
 
 ## Future improvements
 We will continue to improve this gem. Some of the things on the planning board are:
-- Database-backed commands
-- Support for navigation commands
+- Better support for navigation commands
 - Build own macros for indexing models in meilisearch
-- Optional command icons
-- A default icon set and partial (probably [heroicons](https://heroicons.com/))
 - Generate views task
 
 ## Things that (probably) won't happen
@@ -285,15 +225,22 @@ We will continue to improve this gem. Some of the things on the planning board a
 - Optional translations. We use translations in all our projects. If you hate having to supply translations, PRs are welcome.
 
 
-## Contributing
-Contributions are welcome. We expect you to treat others well.
-
-To contribute you either need to install and run meilisearch and redis or use the included `docker-compose.yml`.
+## Development
+You either need to install and run meilisearch and redis or use the included `docker-compose.yml`.
 
 ```sh
 docker compose up -d
 ```
 `-d` runs the container detached, so you can use your terminal for other things.
+
+Kommandant uses TailwindCSS. When developing you can run the following command to watch views for new classes to be added:
+```sh
+tailwindcss -i app/assets/stylesheets/kommandant/application.tailwind.css -o app/assets/builds/kommandant.css -w
+```
+Any class needs to be prefixed with `kommandant` (e.g. `kommandant-bg-black`) to prevent collisions with changes in the parent app's Tailwind configuration.
+
+## Contributing
+Contributions are welcome. We expect you to treat others well.
 
 ## License
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).

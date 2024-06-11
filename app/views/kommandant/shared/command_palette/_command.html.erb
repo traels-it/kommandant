@@ -1,8 +1,15 @@
+<% target = command.path? && command.http_method == "get" ? {target: "_top"} : {} %>
+
 <li>
-  <%= link_to command.path, class: "kommandant-group kommandant-cursor-default kommandant-select-none kommandant-flex kommandant-items-center kommandant-px-3 kommandant-py-2 kommandant-rounded-md data-[active=true]:kommandant-bg-slate-600 data-[active=true]:kommandant-text-white group-data-[active=true]:kommandant-outline-none", data: {active: false, keyboard_navigation_target: "focusable", action: "mouseenter->keyboard-navigation#focus click->command-palette#showLoadingMessage", turbo_method: command.http_method} do %>
-    <% if Kommandant.config.icons.enabled && command.icon? %>
-      <!-- For some reason the line below works, but the uncommented line does not color the icon... I have no idea why... -->
-      <!-- <div class="kommandant-flex-none kommandant-text-gray-400 group-data-[active=true]:text-white"> -->
+  <%= link_to command.path? ? command.path : command,
+    **{data: {
+      active: false,
+      keyboard_navigation_target: "focusable",
+      action: "mouseenter->keyboard-navigation#focus click->command-palette#showLoadingMessage",
+      turbo_method: command.http_method
+    },
+    class: "kommandant-group kommandant-cursor-default kommandant-select-none kommandant-flex kommandant-items-center kommandant-px-3 kommandant-py-2 kommandant-rounded-md data-[active=true]:kommandant-bg-slate-600 data-[active=true]:kommandant-text-white group-data-[active=true]:kommandant-outline-none"}.merge(target) do %>
+    <% if command.icon? %>
       <div class="kommandant-flex-none kommandant-text-gray-400 group-data-[active=true]:kommandant-text-white">
         <%= render "kommandant/shared/icons/command", icon: command.icon %>
       </div>

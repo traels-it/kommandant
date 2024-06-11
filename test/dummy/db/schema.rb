@@ -10,7 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2023_09_14_095322) do
+ActiveRecord::Schema[7.1].define(version: 2024_06_05_130158) do
+  create_table "kommandant_commands", force: :cascade do |t|
+    t.string "name"
+    t.string "icon"
+    t.string "path"
+    t.string "http_method"
+    t.string "resource_class"
+    t.string "redirect_path"
+    t.string "search_result_text_method"
+    t.boolean "admin_only", default: false
+    t.json "translations"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "posts", force: :cascade do |t|
     t.string "name"
     t.boolean "published"

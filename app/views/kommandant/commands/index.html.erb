@@ -1,0 +1,29 @@
+<div class="kommandant-flex kommandant-justify-between">
+  <h1 class="kommandant-text-3xl kommandant-font-medium kommandant-leading-6">Commands</h1>
+
+  <%= link_to t("kommandant.new"), new_command_path, class: "kommandant-px-2 kommandant-py-1 kommandant-rounded kommandant-text-sm kommandant-bg-slate-900 kommandant-text-white" %>
+</div>
+
+<div class="kommandant-mt-4 kommandant-overflow-hidden kommandant-rounded kommandant-border kommandant-border-gray-200">
+  <table class="kommandant-w-full kommandant-border-collapse kommandant-bg-white kommandant-text-left kommandant-text-sm kommandant-text-gray-500">
+    <thead class="kommandant-bg-gray-50">
+      <tr>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Name</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Icon</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Path</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">HTTP Method</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Resource Class</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Redirect Path</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Search Result Text Method</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Translations</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900">Admin only</th>
+        <th scope="col" class="kommandant-px-6 kommandant-py-4 kommandant-font-medium kommandant-text-gray-900"></th>
+      </tr>
+    </thead>
+    <tbody class="kommandant-divide-y kommandant-divide-gray-100 kommandant-border-t kommandant-border-gray-100">
+      <% @commands.each do |command| %>
+        <%= render command %>
+      <% end %>
+    </tbody>
+  </table>
+</div>

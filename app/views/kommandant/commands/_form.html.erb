@@ -1,0 +1,58 @@
+<%= form_with model: command, class: "kommandant-flex kommandant-flex-col kommandant-space-y-4" do |form| %>
+  <% I18n.available_locales.each do |locale| %>
+    <label for="<%= locale %>" class="kommandant-text-lg kommandant-font-medium"><%= t("kommandant.commands.translations", code: locale) %></label>
+    <div id="<%= locale %>" class="kommandant-flex kommandant-space-x-4">
+      <div>
+        <%= form.label t("kommandant.translations.name"), for: "command[translations][#{locale}][name]", class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+        <%= form.text_field :name, name: "command[translations][#{locale}][name]", value: command.translations&.dig(locale.to_s, "name"), class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+      </div>
+      <div>
+        <%= form.label t("kommandant.translations.placeholder"), for: "[translations][#{locale}][placeholder]", class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+        <%= form.text_field :placeholder, name: "command[translations][#{locale}][placeholder]", value: command.translations&.dig(locale.to_s, "placeholder"), class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+      </div>
+      <div>
+        <%= form.label t("kommandant.translations.result_text"), for: "[translations][#{locale}][result_text]", class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+        <%= form.text_field :result_text, name: "command[translations][#{locale}][result_text]", value: command.translations&.dig(locale.to_s, "result_text"), class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+      </div>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :icon, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.text_field :icon, class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+  </div>
+
+  <div>
+    <%= form.label :path, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.text_field :path, class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+  </div>
+
+  <div>
+    <%= form.label :http_method, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.select :http_method, [:get, :post, :patch, :put, :delete], {}, class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+  </div>
+
+  <div>
+    <%= form.label :resource_class, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.select :resource_class, options_from_collection_for_select(@resource_classes, :name, :name, selected: form.object.resource_class), {include_blank: true}, class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+  </div>
+
+  <div>
+    <%= form.label :redirect_path, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.text_field :redirect_path, class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+  </div>
+
+  <div>
+    <%= form.label :search_result_text_method, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.text_field :search_result_text_method, class: "kommandant-mt-1 kommandant-border-slate-500 kommandant-rounded-sm" %>
+  </div>
+
+  <div>
+    <%= form.label :admin_only, class: "kommandant-block kommandant-text-slate-700 kommandant-font-medium kommandant-text-sm" %>
+    <%= form.check_box :admin_only, class: "kommandant-mt-1 kommandant-h-4 kommandant-w-4 kommandant-rounded kommandant-slate-300 kommandant-text-slate-600 kommandant-shadow-sm focus:kommandant-border-slate-300 focus:kommandant-ring focus:kommandant-ring-slate-200 focus:kommandant-ring-opacity-50 focus:kommandant-ring-offset-0 disabled:kommandant-cursor-not-allowed disabled:kommandant-text-slate-400" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "kommandant-px-2 kommandant-py-1 kommandant-rounded kommandant-text-sm kommandant-bg-slate-900 kommandant-text-white" %>
+  </div>
+<% end %>
