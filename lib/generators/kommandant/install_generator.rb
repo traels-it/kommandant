@@ -5,6 +5,5 @@ class Kommandant::InstallGenerator < Rails::Generators::Base
 
   def copy_templates
     template "initializer.rb", "config/initializers/kommandant.rb"
-    template "commands.json", "config/kommandant/commands.json"
   end
 end

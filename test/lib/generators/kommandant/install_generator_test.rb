@@ -11,10 +11,5 @@ module Kommandant
       run_generator
       assert_file "config/initializers/kommandant.rb"
     end
-
-    test "it copies a file with a sample command" do
-      run_generator
-      assert_file "config/kommandant/commands.json"
-    end
   end
 end
